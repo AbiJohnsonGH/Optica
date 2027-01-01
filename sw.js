@@ -1,4 +1,4 @@
-const prefix='optica:'+self.registration.scope+':',current=prefix+'4350a471f11979';
+const prefix='optica:'+self.registration.scope+':',current=prefix+'16b395127d33d5';
 const files=["icon-192.png","icon-512.png","manifest.webmanifest","studio.css","studio.js","index.html"],url=name=>new URL(name,self.registration.scope).href;
 async function ready(id){
  const store=await caches.open(id);
