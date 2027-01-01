@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121518">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src blob: 'wasm-unsafe-eval' 'self'; connect-src http: https: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OPTICA · Vision laboratory</title><link rel="stylesheet" href="./studio.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
+<body>
+<header>
+  <button class="brand" data-action="about" title="About OPTICA"><svg viewBox="0 0 46 46" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.9"><ellipse cx="23" cy="23" rx="19" ry="15" transform="rotate(-40 23 23)"/><ellipse cx="23" cy="23" rx="19" ry="15" transform="rotate(40 23 23)"/><circle fill="currentColor" stroke="none" cx="23" cy="23" r="6.5"/></svg>OPTICA</button>
+  <i class="rule"></i>
+  <button class="file" data-action="file" title="Experiment menu" aria-label="Experiment menu"><span id="projectTitle">Untitled experiment</span><i data-icon="down"></i></button>
+  <span class="grow"></span>
+  <button data-action="tools" title="Find tools (Ctrl K)"><i data-icon="search"></i></button>
+  <button data-action="guide" title="Start guide"><i data-icon="guide"></i></button>
+  <button data-action="undo" title="Undo (Ctrl Z)" id="undo"><i data-icon="undo"></i></button>
+  <button data-action="redo" title="Redo (Ctrl Shift Z)" id="redo"><i data-icon="redo"></i></button>
+  <i class="rule"></i>
+  <button data-action="theme" title="Switch theme" id="theme"><i data-icon="sun"></i></button>
+  <button data-action="help" title="Quick guide (?)"><i data-icon="help"></i></button>
+  <button data-action="export" class="export" title="Export"><i data-icon="download"></i><span>Export</span></button>
+</header>
+<main>
+  <nav aria-label="Laboratory tools" id="tools">
+    <button data-action="world" class="newWorld" title="Interactive scenes and instruments">Studio</button>
+    <button data-action="compareProfiles" class="newWorld" title="Compare eye profiles">Compare</button>
+    <button data-tab="eye"><i data-icon="eye"></i>Eye</button>
+    <button data-tab="lens"><i data-icon="glasses"></i>Lens</button>
+    <button data-tab="scene"><i data-icon="scene"></i>Scene</button>
+    <button data-tab="effects"><i data-icon="effects"></i>Effects</button>
+    <button data-tab="field"><i data-icon="field"></i>Field</button>
+    <button data-tab="acuity"><i data-icon="acuity"></i>Acuity</button>
+    <button data-tab="match"><i data-icon="match"></i>Match</button>
+    <button data-action="motion" title="Video and camera"><i data-icon="motion"></i>Motion</button>
+    <button data-action="research">Lab</button><button data-action="exchange" title="Local files and instruments"><i data-icon="vault"></i>Data</button>
+    <button data-action="bench" title="Anatomical eye and spectacle laboratory"><i data-icon="aperture"></i>3D Eye</button>
+    <button data-tab="analysis"><i data-icon="chart"></i>Analysis</button>
+    <span class="grow"></span>
+    <button data-action="settings"><i data-icon="gear"></i>Settings</button>
+  </nav>
+  <section id="lab" aria-label="Comparison workspace">
+    <div class="bar">
+      <div class="seg" id="views">
+        <button data-view="single" title="Simulated only"><i data-icon="single"></i><span>Single</span></button>
+        <button data-view="split" title="Draggable split"><i data-icon="split"></i><span>Split</span></button>
+        <button data-view="pair" title="Side by side"><i data-icon="pair"></i><span>Side by side</span></button>
+      </div>
+      <span class="grow"></span>
+      <div class="zoom"><button data-action="minus" title="Zoom out"><i data-icon="minus"></i></button><button data-action="fit" id="zoom" title="Reset zoom and pan">100%</button><button data-action="plus" title="Zoom in"><i data-icon="plus"></i></button></div>
+      <i class="rule"></i>
+      <button data-action="loupe" id="loupe" aria-pressed="false" title="2× magnifier"><i data-icon="loupe"></i></button>
+      <button data-action="hold" id="hold" title="Hold to view original (Space)"><i data-icon="eye"></i></button>
+      <button data-action="full" title="Full screen (F)"><i data-icon="expand"></i></button>
+      <button data-action="panel" title="Show controls" id="opener"><i data-icon="panel"></i></button>
+    </div>
+    <div id="stage"><div id="liveRead" hidden></div>
+      <canvas id="preview" aria-label="Original and simulated image comparison" tabindex="0"></canvas>
+      <span class="badge" id="before">Original</span><span class="badge" id="after"><b class="dot"></b><span id="simLabel">Simulated · OD</span></span>
+      <div id="divider" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Original portion">
+        <span><i data-icon="drag"></i></span>
+      </div>
+      <div id="loading">Preparing scene…</div>
+      <div id="chips" hidden></div><div id="toolMsg" hidden></div>
+      <div id="stale" hidden>Previous frame</div>
+    </div>
+    <div class="filmHead"><button class="small" id="liveButton" hidden>Live focus</button><strong>Scenes</strong><button data-action="photo" class="small openPhoto"><i data-icon="upload"></i>Open image</button><span class="grow"></span><span id="frameInfo"></span></div>
+    <div id="film" aria-label="Source scene"></div>
+  </section>
+  <aside id="panel" aria-label="Simulation parameters">
+    <div class="sheetTop"><h1 id="heading"></h1><span class="grow"></span><button data-action="reset" id="resetTool" title="Reset this section"><i data-icon="reset"></i></button><button data-action="panel" id="closePanel" title="Hide controls"><i data-icon="panel"></i></button></div>
+    <div id="params"></div>
+    <div class="render">
+      <small id="modeHint" hidden></small><div id="job" hidden><div><span id="step"></span><span id="percent"></span></div><progress max="1"></progress></div>
+      <button class="primary" id="render" data-action="render"><i data-icon="aperture"></i>Precision render</button>
+      <button data-action="settings" class="box" title="Render settings"><i data-icon="sliders"></i></button>
+    </div>
+  </aside>
+</main>
+<footer>
+  <button data-action="settings" id="statusBtn"><b class="dot"></b><span id="status">Starting preview</span></button>
+  <i class="rule"></i><span id="engine"></span><span id="timing"></span>
+  <span class="grow"></span>
+  <span id="residual"></span><i class="rule"></i>
+  <button data-action="about" title="Privacy and model limitations"><i data-icon="shield"></i>Offline<span> · 3.0 β1</span></button>
+</footer>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="sheetTop"><h1 id="dialogTitle"></h1><span class="grow"></span><button title="Close" data-action="close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<input hidden type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
+<input hidden type="file" id="maskFile" accept=".json,application/json">
+<input hidden type="file" id="depthFile" accept="image/jpeg,image/png,image/webp">
+<input hidden type="file" id="openState" accept=".optica,.json,application/json">
+<script src="./studio.js"></script></body></html>
