@@ -373,3 +373,43 @@ body[data-backdrop=light] #stage{background:white}
  body:not(.full):not(.closed)[data-width=wide] main{grid-template-columns:82px minmax(0,1fr) clamp(400px,34vw,540px)}
  body:not(.full):not(.closed)[data-width=narrow] main{grid-template-columns:82px minmax(0,1fr) 306px}
 }
+/* Know My Eyes. Stimulus backgrounds remain fixed under all app themes. */
+.kme{max-width:850px;margin:0 auto;color:var(--ink);line-height:1.5}
+.kme h2{font-size:1.6rem;line-height:1.15;margin:15px 0}
+.kme h3{font-size:1.12rem;margin-top:20px}
+.kme .keNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.kme .keNav span{color:var(--soft);font-size:.85rem}
+.kme .keHero{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--fill),color-mix(in srgb,var(--accent) 18%,var(--sheet)));border:1px solid var(--edge)}
+.kme .keHero small{font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.kme .keHero h2{font-size:2rem;margin:8px 0}
+.kme .keEye{font-size:64px;color:var(--accent);line-height:1;margin-left:10px}
+.kme .keTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.kme .keTiles button{background:var(--fill);border:1px solid var(--edge);color:var(--ink);text-align:left;align-items:flex-start;flex-direction:column;padding:15px;min-height:82px;gap:5px}
+.kme .keTiles button:hover{border-color:var(--accent)}
+.kme .keTiles small,.kme .keNote,.kme .keCal span,.kme small{color:var(--soft)}
+.kme .keCal{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;padding:12px;border:1px solid var(--edge);border-radius:10px}
+.kme .keNote{font-size:.82rem;border-top:1px solid var(--edge);padding-top:12px;margin-top:22px}
+.kme .keList{display:grid;gap:6px;margin:12px 0}
+.kme .keList>div,.kme .keRecord,.kme .keList>label{padding:10px 12px;background:var(--fill);border:1px solid var(--line);border-radius:8px}
+.kme .keList label{display:flex;gap:10px;margin:0;align-items:center;padding:12px}
+.kme .keList input{width:20px;height:20px;flex-shrink:0}
+.kme .keDanger{background:#a52d2d;color:#fff}
+.kme .keAlert{background:#682525;color:#fff;border-radius:12px;border:1px solid #e79494;padding:16px}
+.kme .keAlert h2,.kme .keAlert p{color:#fff}
+.kme .keStatus{color:var(--accent);min-height:1.3em}
+.kme .keResult{margin:12px 0;background:var(--fill);border:1px solid var(--edge);padding:14px;border-radius:12px}
+.kme .keRuler{overflow:hidden;padding:20px 4px;background:#fff;border-radius:8px;margin:12px 0;min-height:48px}
+.kme .keRuler span{display:block;height:5px;width:160px;background:#005aec}
+.kme .keStim{height:clamp(180px,32vh,320px);display:grid;place-items:center;background:#fff;border:1px solid #c4c4c4;border-radius:10px;overflow:hidden}
+.kme canvas#ke_target,.kme canvas#ke_gridcanvas,.kme canvas#ke_fieldcanvas{display:block;max-width:none;max-height:none;object-fit:none;background:#fff;margin:0;border-radius:0;image-rendering:auto}
+.kme .keGridBox{display:flex;justify-content:center;overflow:hidden;padding:2px;margin:12px 0;background:#fff;border-radius:8px}
+.kme .keCanvas{max-width:300px;aspect-ratio:1;background:white}
+.kme .keAnswers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.kme .keAnswers button{flex:1 1 74px;min-height:44px}
+.kme .keSwatch{height:64px;min-width:50px;border:1px solid #aaa;margin:6px 0;border-radius:8px}
+.kme button.keSwatch{border:2px solid #ddd;color:#fff;text-shadow:0 0 4px #000}
+.kme .keSwatch:hover{filter:none}
+@media(max-width:500px){.kme .keHero{padding:14px}.kme .keHero h2{font-size:1.65rem}.kme .keEye{font-size:45px}.kme .keTiles{gap:7px}.kme .keTiles button{padding:10px}.kme .keNav span{font-size:.76rem}}
+.keDuo{display:flex;border-radius:8px;overflow:hidden}
+.keDuo b{flex:1;text-align:center;font-size:28px;line-height:2;background:#f15a54;color:#111}
+.keDuo b+b{background:#64bb6a}
